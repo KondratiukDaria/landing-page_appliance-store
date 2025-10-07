@@ -1,0 +1,59 @@
+.icon {
+  display: block;
+  height: 24px;
+  width: 24px;
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.3s;
+
+
+  @include hover(transform, scale(1.2));
+
+  @include on-tablet {
+    height: 32px;
+    width: 32px;
+    position: relative;
+  }
+
+  &--phone {
+    background-image: url(../image/icons/icon-phone.svg);
+    position: relative;
+
+    @include on-desktop {
+      &::before {
+        content: '+1 234 5555-55-55';
+        position: absolute;
+        left: -147px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: $main-text-color;
+        font-weight: 700;
+        height: 16px;
+        line-height: 16px;
+        font-size: 12px;
+        text-align: center;
+        letter-spacing: 2px;
+        white-space: nowrap;
+        opacity: 0;
+        transition: opacity 0.3s ease-in-out;
+      }
+
+      &:hover::before,
+      &:hover {
+        opacity: 1;
+      }
+    }
+  }
+
+  &--menu {
+    background-image: url(../image/icons/icon-burger-menu.svg);
+
+    &:hover {
+      background-image: url(../image/icons/icon-burger-menu-hover.svg);
+    }
+  }
+
+  &--close {
+    background-image: url(../image/icons/icon-close.svg);
+  }
+}
